@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Demo room</title>
+<style>body{margin:0;font:16px/1.4 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#10233F;display:flex;min-height:100vh;align-items:center;justify-content:center;background:#fff}p{padding:24px;text-align:center}</style>
+</head><body><p id="m">Opening the room&hellip;</p>
+<script>
+(function () {
+  var LINKS = ["https://chat.watchers.io/?roomId=athens&apikey=0a766345-6ead-4aba-95f7-5ff2713e5de5&source=admin&mode=light&userId=vrmAFF8RYM2bwDIe1WtGxA%3D%3D", "https://chat.watchers.io/?roomId=athens&apikey=0a766345-6ead-4aba-95f7-5ff2713e5de5&source=admin&mode=light&userId=xBIKQU5LLZJiEjBNt7RY6A%3D%3D", "https://chat.watchers.io/?roomId=athens&apikey=0a766345-6ead-4aba-95f7-5ff2713e5de5&source=admin&mode=light&userId=FIuXE%2FArYAg1yjle3eRpqA%3D%3D", "https://chat.watchers.io/?roomId=athens&apikey=0a766345-6ead-4aba-95f7-5ff2713e5de5&source=admin&mode=light&userId=3RaNd2trBxEzGLrrOALWQA%3D%3D", "https://chat.watchers.io/?roomId=athens&apikey=0a766345-6ead-4aba-95f7-5ff2713e5de5&source=admin&mode=light&userId=tqXqEeCRjEnZVaPWbSSYJQ%3D%3D", "https://chat.watchers.io/?roomId=athens&apikey=0a766345-6ead-4aba-95f7-5ff2713e5de5&source=admin&mode=light&userId=krqTcUJgP46FU7IYmNY4MA%3D%3D", "https://chat.watchers.io/?roomId=athens&apikey=0a766345-6ead-4aba-95f7-5ff2713e5de5&source=admin&mode=light&userId=c0Xsb8onMk0VjHPy%2BQPiaA%3D%3D", "https://chat.watchers.io/?roomId=athens&apikey=0a766345-6ead-4aba-95f7-5ff2713e5de5&source=admin&mode=light&userId=1DwGSWpf7x4RsSZ1znZV0Q%3D%3D", "https://chat.watchers.io/?roomId=athens&apikey=0a766345-6ead-4aba-95f7-5ff2713e5de5&source=admin&mode=light&userId=ThIG49hA5VxJTdbzFx0TnQ%3D%3D", "https://chat.watchers.io/?roomId=athens&apikey=0a766345-6ead-4aba-95f7-5ff2713e5de5&source=admin&mode=light&userId=nM3GvEE08qoI1e1zvyIafw%3D%3D", "https://chat.watchers.io/?roomId=athens&apikey=0a766345-6ead-4aba-95f7-5ff2713e5de5&source=admin&mode=light&userId=h7YSBQSmug9H%2Bw9Kr%2B28aw%3D%3D", "https://chat.watchers.io/?roomId=athens&apikey=0a766345-6ead-4aba-95f7-5ff2713e5de5&source=admin&mode=light&userId=WiJd%2BVU7U986qkwyfxqQVQ%3D%3D"];
+  var KEY = "seat-v1", N = LINKS.length;
+  function go(i) { location.replace(LINKS[((i % N) + N) % N]); }
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  if (saved !== null && /^[0-9]+$/.test(saved)) { go(+saved); return; }
+  function seat(i) { try { localStorage.setItem(KEY, String(i)); } catch (e) {} go(i); }
+  var done = false;
+  function fallback() { if (done) return; done = true; seat(Math.floor(Math.random() * N)); }
+  var t = setTimeout(fallback, 3000);
+  fetch("https://abacus.jasoncameron.dev/hit/q3c19aada28e7/room", { cache: "no-store" })
+    .then(function (r) { return r.json(); })
+    .then(function (j) { if (done) return; if (typeof j.value !== "number") throw 0; done = true; clearTimeout(t); seat(j.value - 1); })
+    .catch(function () { clearTimeout(t); fallback(); });
+})();
+</script>
+<noscript><p>Please turn on JavaScript and reload.</p></noscript>
+</body></html>
